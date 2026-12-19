@@ -1,0 +1,28 @@
+{{ header }}
+
+{{ exercise_name | remove_spaces }} = require './{{ exercise_slug }}'
+
+describe {{ exercise_name | quote }}, ->
+{% for case in cases %}
+  {% set property = case["property"] %}
+  {% set method = "mylength" if property == "length" else property %}
+  {% set input = case["input"] %}
+  {{ case["test_keyword"] }} {{ (property ~ " -> " ~ case["description"]) | quote }}, ->
+  {% if property == "append" %}
+    {% set arguments = [input["list1"] | quote, input["list2"] | quote] %}
+  {% elif property == "concat" %}
+    {% set arguments = [input["lists"] | quote] %}
+  {% else %}
+    {% set arguments = [input["list"] | quote] %}
+    {% if "function" in input %}
+    fn = {{ input["function"] | replace(" modulo ", " % ") }}
+      {% set arguments = arguments + ["fn"] %}
+    {% endif %}
+    {% if "initial" in input %}
+      {% set arguments = arguments + [input["initial"] | quote] %}
+    {% endif %}
+  {% endif %}
+    result = {{ exercise_name | remove_spaces }}.{{ method }} {{ arguments | join(", ") }}
+    expect(result).toEqual {{ case["expected"] | quote }}
+
+{% endfor %}
