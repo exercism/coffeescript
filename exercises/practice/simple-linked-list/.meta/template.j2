@@ -1,0 +1,56 @@
+{{ header }}
+
+{ Element, LinkedList } = require './{{ exercise_slug }}'
+
+describe {{ exercise_name | quote }}, ->
+  describe 'Element class', ->
+    it 'stores the value passed to the constructor', ->
+      element = new Element 1
+      expect(element.value).toEqual 1
+
+    xit 'has null for next by default', ->
+      element = new Element 1
+      expect(element.next).toEqual null
+
+  describe 'List class', ->
+    xit 'starts empty without constructor arguments', ->
+      list = new LinkedList
+      expect(list.length()).toEqual 0
+      expect(list.head).toEqual null
+
+    xit 'links a new head to the previous head', ->
+      list = new LinkedList
+      list.add new Element 1
+      list.add new Element 3
+      expect(list.head.value).toEqual 3
+      expect(list.head.next.value).toEqual 1
+
+{% set accessors = {"count": "length()", "peek": "head.value", "toList": "toArray()"} %}
+{% for group in groups %}
+  {% set group_name = group["description"] %}
+  {% set is_reverse = group_name == "reverse" %}
+  describe {{ ("toArray" if group_name == "toList LIFO" else group_name) | quote }}, ->
+  {% for case in group["cases"] %}
+    xit {{ case["description"] | quote }}, ->
+      list = new LinkedList {{ case["input"]["initialValues"] | quote }}
+    {% set operations = case["input"]["operations"] %}
+    {% for operation in operations if not is_reverse or operation["operation"] != "pop" %}
+      {% set name = operation["operation"] %}
+      {% if name == "push" %}
+      list.add new Element {{ operation["value"] | quote }}
+      expect(list.head.value).toEqual {{ operation["value"] | quote }}
+      {% elif name == "reverse" %}
+      list = list.reverse()
+      {% else %}
+      expect(list.{{ accessors.get(name, name ~ "()") }}).toEqual {{ operation["expected"] | quote }}
+      {% endif %}
+    {% endfor %}
+    {% if is_reverse %}
+      {% set reversed_values = operations | selectattr("operation", "equalto", "pop") | map(attribute="expected") | list %}
+      {% if reversed_values %}
+      expect(list.toArray()).toEqual {{ reversed_values | quote }}
+      {% endif %}
+    {% endif %}
+
+  {% endfor %}
+{% endfor %}

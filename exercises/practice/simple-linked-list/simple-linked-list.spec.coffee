@@ -1,117 +1,99 @@
+# These tests are auto-generated with test data from:
+# https://github.com/exercism/problem-specifications/blob/main/exercises/simple-linked-list/canonical-data.json
+# File last updated on 2026-12-19T19:05:00+00:00
+
 { Element, LinkedList } = require './simple-linked-list'
 
-describe 'Simple Linked List', ->
+describe "Simple Linked List", ->
   describe 'Element class', ->
-    it 'has constructor', ->
+    it 'stores the value passed to the constructor', ->
       element = new Element 1
       expect(element.value).toEqual 1
-
-    xit 'value reflects constructor arg', ->
-      element = new Element 2
-      expect(element.value).toEqual 2
 
     xit 'has null for next by default', ->
       element = new Element 1
       expect(element.next).toEqual null
 
   describe 'List class', ->
-    xit 'has constructor', ->
-      list = new LinkedList
-      expect(list).toBeDefined()
-
-    xit 'new lists should have length 0', ->
+    xit 'starts empty without constructor arguments', ->
       list = new LinkedList
       expect(list.length()).toEqual 0
-
-    xit 'can add a element', ->
-      list = new LinkedList
-      element = new Element 1
-      expect -> list.add element
-      .not.toThrow()
-
-    xit 'adding a element increments length', ->
-      list = new LinkedList
-      element = new Element 1
-      list.add element
-      expect(list.length()).toEqual 1
-
-    xit 'adding two elements increments twice', ->
-      list = new LinkedList
-      element1 = new Element 1
-      element2 = new Element 3
-      list.add element1
-      list.add element2
-      expect(list.length()).toEqual 2
-
-    xit 'new Lists have a null head element', ->
-      list = new LinkedList
       expect(list.head).toEqual null
 
-    xit 'adding an Element to an empty list sets the head Element', ->
+    xit 'links a new head to the previous head', ->
       list = new LinkedList
-      element = new Element 1
-      list.add element
-      expect(list.head.value).toEqual 1
-
-    xit 'adding a second Element updates the head Element', ->
-      list = new LinkedList
-      element1 = new Element 1
-      element2 = new Element 3
-      list.add element1
-      list.add element2
+      list.add new Element 1
+      list.add new Element 3
       expect(list.head.value).toEqual 3
-
-    xit 'can get the next Element from the head', ->
-      list = new LinkedList
-      element1 = new Element 1
-      element2 = new Element 3
-      list.add element1
-      list.add element2
       expect(list.head.next.value).toEqual 1
 
-    xit 'can be initialized with an array', ->
+  describe "count", ->
+    xit "Empty list has length of zero", ->
+      list = new LinkedList []
+      expect(list.length()).toEqual 0
+
+    xit "Singleton list has length of one", ->
+      list = new LinkedList [1]
+      expect(list.length()).toEqual 1
+
+    xit "Non-empty list has correct length", ->
       list = new LinkedList [1, 2, 3]
       expect(list.length()).toEqual 3
+
+  describe "push", ->
+    xit "Can push to an empty list", ->
+      list = new LinkedList []
+      list.add new Element 1
+      expect(list.head.value).toEqual 1
+
+    xit "Can push to a non-empty list", ->
+      list = new LinkedList [1, 2]
+      list.add new Element 3
       expect(list.head.value).toEqual 3
 
-  describe 'Lists with multiple elements', ->
+    xit "Push updates count", ->
+      list = new LinkedList [1, 2]
+      list.add new Element 3
+      expect(list.head.value).toEqual 3
+      expect(list.length()).toEqual 3
 
-    xit 'with correct length', ->
-      list = new LinkedList [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
-      expect(list.length()).toEqual 10
-
-    xit 'with correct head value', ->
-      list = new LinkedList [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
-      expect(list.head.value).toEqual 10
-
-    xit 'can traverse the list', ->
-      list = new LinkedList [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
-      expect(list.head.next.next.next.value).toEqual 7
-
-    xit 'can convert to an array', ->
+  describe "peek", ->
+    xit "Can peek on singleton list", ->
       list = new LinkedList [1]
-      expect(list.toArray()).toEqual [1]
+      expect(list.head.value).toEqual 1
 
-    xit 'head of list is final element from input array', ->
+    xit "Can peek on non-empty list", ->
       list = new LinkedList [1, 2]
       expect(list.head.value).toEqual 2
 
-    xit 'can convert longer list to an array', ->
-      list = new LinkedList [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
-      expect(list.toArray()).toEqual [10, 9, 8, 7, 6, 5, 4, 3, 2, 1]
-
-    xit 'can be reversed', ->
+    xit "Peek does not change the count", ->
       list = new LinkedList [1, 2]
-      expect(list.reverse().toArray()).toEqual [1, 2]
+      expect(list.head.value).toEqual 2
+      expect(list.length()).toEqual 2
 
-    xit 'can be reversed when it has more elements', ->
+  describe "toArray", ->
+    xit "Empty linked list to list is empty", ->
+      list = new LinkedList []
+      expect(list.toArray()).toEqual []
+
+    xit "To list with multiple values", ->
       list = new LinkedList [1, 2, 3]
-      expect(list.reverse().toArray()).toEqual [1, 2, 3]
+      expect(list.toArray()).toEqual [3, 2, 1]
 
-    xit 'can reverse with many elements', ->
-      list = new LinkedList [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
-      expect(list.reverse().toArray()).toEqual [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+  describe "reverse", ->
+    xit "Reversed singleton list is same list", ->
+      list = new LinkedList [1]
+      list = list.reverse()
+      expect(list.toArray()).toEqual [1]
 
-    xit 'can reverse a reversal', ->
-      list = new LinkedList [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
-      expect(list.reverse().reverse().toArray()).toEqual [10, 9, 8, 7, 6, 5, 4, 3, 2, 1]
+    xit "Reversed non-empty list is reversed", ->
+      list = new LinkedList [1, 2, 3]
+      list = list.reverse()
+      expect(list.length()).toEqual 3
+      expect(list.toArray()).toEqual [1, 2, 3]
+
+    xit "Double reverse", ->
+      list = new LinkedList [1, 2, 3]
+      list = list.reverse()
+      list = list.reverse()
+      expect(list.toArray()).toEqual [3, 2, 1]
