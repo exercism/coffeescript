@@ -1,0 +1,15 @@
+{{ header }}
+
+{{ exercise_name | remove_spaces }} = require './{{ exercise_slug }}'
+
+describe {{ exercise_name | quote }}, ->
+{% for case in cases %}
+  {{ case["test_keyword"] }} {{ case["description"] | quote }}, ->
+    strand = {{ case["input"]["strand"] | quote }}
+  {% if case["expect_error"] %}
+    expect(-> ProteinTranslation.proteins strand).toThrow {{ case["expect_error_msg"] | quote }}
+  {% else %}
+    expect(ProteinTranslation.proteins strand).toEqual {{ case["expected"] | quote }}
+  {% endif %}
+
+{% endfor %}
