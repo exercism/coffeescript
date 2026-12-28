@@ -1,0 +1,11 @@
+{{ header }}
+
+{{ exercise_name | remove_spaces }} = require './{{ exercise_slug }}'
+
+describe {{ exercise_name | quote }}, ->
+{% for case in cases %}
+  {{ case["test_keyword"] }} {{ case["description"] | quote }}, ->
+    sentence = {{ case["input"]["sentence"] | quote }}
+    expect(Pangram.isPangram sentence).toBe {{ case["expected"] | quote }}
+
+{% endfor %}
