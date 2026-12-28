@@ -1,0 +1,18 @@
+{{ header }}
+
+gamestate = require './{{ exercise_slug }}'
+
+describe {{ exercise_name | quote }}, ->
+{% for group in groups %}
+  describe {{ group["description"] | quote }}, ->
+  {% for case in group["cases"] %}
+    {{ case["test_keyword"] }} {{ case["description"] | quote }}, ->
+      board = {{ case["input"]["board"] | quote }}
+    {% if case["expect_error"] %}
+      expect(-> gamestate board).toThrow {{ case["expect_error_msg"] | quote }}
+    {% else %}
+      expect(gamestate board).toEqual {{ case["expected"] | quote }}
+    {% endif %}
+
+  {% endfor %}
+{% endfor %}
