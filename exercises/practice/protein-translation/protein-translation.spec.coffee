@@ -1,142 +1,126 @@
+# These tests are auto-generated with test data from:
+# https://github.com/exercism/problem-specifications/blob/main/exercises/protein-translation/canonical-data.json
+# File last updated on 2026-12-28T16:04:32+00:00
+
 ProteinTranslation = require './protein-translation'
 
-describe 'ProteinTranslation', ->
-  it 'Empty RNA sequence results in no proteins', ->
-    results = ProteinTranslation.proteins("")
-    expected = []
-    expect(results).toEqual expected
+describe "Protein Translation", ->
+  it "Empty RNA sequence results in no proteins", ->
+    strand = ""
+    expect(ProteinTranslation.proteins strand).toEqual []
 
-  xit 'Methionine RNA sequence', ->
-    results = ProteinTranslation.proteins("AUG")
-    expected = ["Methionine"]
-    expect(results).toEqual expected
+  xit "Methionine RNA sequence", ->
+    strand = "AUG"
+    expect(ProteinTranslation.proteins strand).toEqual ["Methionine"]
 
-  xit 'Phenylalanine RNA sequence 1', ->
-    results = ProteinTranslation.proteins("UUU")
-    expected = ["Phenylalanine"]
-    expect(results).toEqual expected
+  xit "Phenylalanine RNA sequence 1", ->
+    strand = "UUU"
+    expect(ProteinTranslation.proteins strand).toEqual ["Phenylalanine"]
 
-  xit 'Phenylalanine RNA sequence 2', ->
-    results = ProteinTranslation.proteins("UUC")
-    expected = ["Phenylalanine"]
-    expect(results).toEqual expected
+  xit "Phenylalanine RNA sequence 2", ->
+    strand = "UUC"
+    expect(ProteinTranslation.proteins strand).toEqual ["Phenylalanine"]
 
-  xit 'Leucine RNA sequence 1', ->
-    results = ProteinTranslation.proteins("UUA")
-    expected = ["Leucine"]
-    expect(results).toEqual expected
+  xit "Leucine RNA sequence 1", ->
+    strand = "UUA"
+    expect(ProteinTranslation.proteins strand).toEqual ["Leucine"]
 
-  xit 'Leucine RNA sequence 2', ->
-    results = ProteinTranslation.proteins("UUG")
-    expected = ["Leucine"]
-    expect(results).toEqual expected
+  xit "Leucine RNA sequence 2", ->
+    strand = "UUG"
+    expect(ProteinTranslation.proteins strand).toEqual ["Leucine"]
 
-  xit 'Serine RNA sequence 1', ->
-    results = ProteinTranslation.proteins("UCU")
-    expected = ["Serine"]
-    expect(results).toEqual expected
+  xit "Serine RNA sequence 1", ->
+    strand = "UCU"
+    expect(ProteinTranslation.proteins strand).toEqual ["Serine"]
 
-  xit 'Serine RNA sequence 2', ->
-    results = ProteinTranslation.proteins("UCC")
-    expected = ["Serine"]
-    expect(results).toEqual expected
+  xit "Serine RNA sequence 2", ->
+    strand = "UCC"
+    expect(ProteinTranslation.proteins strand).toEqual ["Serine"]
 
-  xit 'Serine RNA sequence 3', ->
-    results = ProteinTranslation.proteins("UCA")
-    expected = ["Serine"]
-    expect(results).toEqual expected
+  xit "Serine RNA sequence 3", ->
+    strand = "UCA"
+    expect(ProteinTranslation.proteins strand).toEqual ["Serine"]
 
-  xit 'Serine RNA sequence 4', ->
-    results = ProteinTranslation.proteins("UCG")
-    expected = ["Serine"]
-    expect(results).toEqual expected
+  xit "Serine RNA sequence 4", ->
+    strand = "UCG"
+    expect(ProteinTranslation.proteins strand).toEqual ["Serine"]
 
-  xit 'Tyrosine RNA sequence 1', ->
-    results = ProteinTranslation.proteins("UAU")
-    expected = ["Tyrosine"]
-    expect(results).toEqual expected
+  xit "Tyrosine RNA sequence 1", ->
+    strand = "UAU"
+    expect(ProteinTranslation.proteins strand).toEqual ["Tyrosine"]
 
-  xit 'Tyrosine RNA sequence 2', ->
-    results = ProteinTranslation.proteins("UAC")
-    expected = ["Tyrosine"]
-    expect(results).toEqual expected
+  xit "Tyrosine RNA sequence 2", ->
+    strand = "UAC"
+    expect(ProteinTranslation.proteins strand).toEqual ["Tyrosine"]
 
-  xit 'Cysteine RNA sequence 1', ->
-    results = ProteinTranslation.proteins("UGU")
-    expected = ["Cysteine"]
-    expect(results).toEqual expected
+  xit "Cysteine RNA sequence 1", ->
+    strand = "UGU"
+    expect(ProteinTranslation.proteins strand).toEqual ["Cysteine"]
 
-  xit 'Cysteine RNA sequence 2', ->
-    results = ProteinTranslation.proteins("UGC")
-    expected = ["Cysteine"]
-    expect(results).toEqual expected
+  xit "Cysteine RNA sequence 2", ->
+    strand = "UGC"
+    expect(ProteinTranslation.proteins strand).toEqual ["Cysteine"]
 
-  xit 'Tryptophan RNA sequence', ->
-    results = ProteinTranslation.proteins("UGG")
-    expected = ["Tryptophan"]
-    expect(results).toEqual expected
+  xit "Tryptophan RNA sequence", ->
+    strand = "UGG"
+    expect(ProteinTranslation.proteins strand).toEqual ["Tryptophan"]
 
-  xit 'STOP codon RNA sequence 1', ->
-    results = ProteinTranslation.proteins("UAA")
-    expected = []
-    expect(results).toEqual expected
+  xit "STOP codon RNA sequence 1", ->
+    strand = "UAA"
+    expect(ProteinTranslation.proteins strand).toEqual []
 
-  xit 'STOP codon RNA sequence 2', ->
-    results = ProteinTranslation.proteins("UAG")
-    expected = []
-    expect(results).toEqual expected
+  xit "STOP codon RNA sequence 2", ->
+    strand = "UAG"
+    expect(ProteinTranslation.proteins strand).toEqual []
 
-  xit 'STOP codon RNA sequence 3', ->
-    results = ProteinTranslation.proteins("UGA")
-    expected = []
-    expect(results).toEqual expected
+  xit "STOP codon RNA sequence 3", ->
+    strand = "UGA"
+    expect(ProteinTranslation.proteins strand).toEqual []
 
-  xit 'Sequence of two protein codons translates into protein', ->
-    results = ProteinTranslation.proteins("UUUUUU")
-    expected = ["Phenylalanine", "Phenylalanine"]
-    expect(results).toEqual expected
+  xit "Sequence of two protein codons translates into proteins", ->
+    strand = "UUUUUU"
+    expect(ProteinTranslation.proteins strand).toEqual ["Phenylalanine", "Phenylalanine"]
 
-  xit 'Sequence of two different protein codons translates into proteins', ->
-    results = ProteinTranslation.proteins("UUAUUG")
-    expected = ["Leucine", "Leucine"]
-    expect(results).toEqual expected
+  xit "Sequence of two different protein codons translates into proteins", ->
+    strand = "UUAUUG"
+    expect(ProteinTranslation.proteins strand).toEqual ["Leucine", "Leucine"]
 
-  xit 'Translate RNA strand into correct protein list', ->
-    results = ProteinTranslation.proteins("AUGUUUUGG")
-    expected = ["Methionine", "Phenylalanine", "Tryptophan"]
-    expect(results).toEqual expected
+  xit "Translate RNA strand into correct protein list", ->
+    strand = "AUGUUUUGG"
+    expect(ProteinTranslation.proteins strand).toEqual ["Methionine", "Phenylalanine", "Tryptophan"]
 
-  xit 'Translation stops if STOP codon at beginning of sequence', ->
-    results = ProteinTranslation.proteins("UAGUGG")
-    expected = []
-    expect(results).toEqual expected
+  xit "Translation stops if STOP codon at beginning of sequence", ->
+    strand = "UAGUGG"
+    expect(ProteinTranslation.proteins strand).toEqual []
 
-  xit 'Translation stops if STOP codon at end of two-codon sequence', ->
-    results = ProteinTranslation.proteins("UGGUAG")
-    expected = ["Tryptophan"]
-    expect(results).toEqual expected
+  xit "Translation stops if STOP codon at end of two-codon sequence", ->
+    strand = "UGGUAG"
+    expect(ProteinTranslation.proteins strand).toEqual ["Tryptophan"]
 
-  xit 'Translation stops if STOP codon at end of three-codon sequence', ->
-    results = ProteinTranslation.proteins("AUGUUUUAA")
-    expected = ["Methionine", "Phenylalanine"]
-    expect(results).toEqual expected
+  xit "Translation stops if STOP codon at end of three-codon sequence", ->
+    strand = "AUGUUUUAA"
+    expect(ProteinTranslation.proteins strand).toEqual ["Methionine", "Phenylalanine"]
 
-  xit 'Translation stops if STOP codon in middle of three-codon sequence', ->
-    results = ProteinTranslation.proteins("UGGUAGUGG")
-    expected = ["Tryptophan"]
-    expect(results).toEqual expected
+  xit "Translation stops if STOP codon in middle of three-codon sequence", ->
+    strand = "UGGUAGUGG"
+    expect(ProteinTranslation.proteins strand).toEqual ["Tryptophan"]
 
-  xit 'Translation stops if STOP codon in middle of six-codon sequence', ->
-    results = ProteinTranslation.proteins("UGGUGUUAUUAAUGGUUU")
-    expected = ["Tryptophan", "Cysteine", "Tyrosine"]
-    expect(results).toEqual expected
+  xit "Translation stops if STOP codon in middle of six-codon sequence", ->
+    strand = "UGGUGUUAUUAAUGGUUU"
+    expect(ProteinTranslation.proteins strand).toEqual ["Tryptophan", "Cysteine", "Tyrosine"]
 
-  xit 'Sequence of two non-STOP codons does not translate to a STOP codon', ->
-    results = ProteinTranslation.proteins("AUGAUG")
-    expected = ["Methionine", "Methionine"]
-    expect(results).toEqual expected
+  xit "Sequence of two non-STOP codons does not translate to a STOP codon", ->
+    strand = "AUGAUG"
+    expect(ProteinTranslation.proteins strand).toEqual ["Methionine", "Methionine"]
 
-  xit "Non-existing codon can't translate", ->
-    expect ->
-      ProteinTranslation.proteins("AAA")
-    .toThrow new Error("Invalid codon")
+  xit "Unknown nucleotides, not part of a codon, can't translate", ->
+    strand = "XYZ"
+    expect(-> ProteinTranslation.proteins strand).toThrow "Invalid codon"
+
+  xit "Incomplete RNA sequence can't translate", ->
+    strand = "AUGU"
+    expect(-> ProteinTranslation.proteins strand).toThrow "Invalid codon"
+
+  xit "Incomplete RNA sequence can translate if valid until a STOP codon", ->
+    strand = "UUCUUCUAAUGGU"
+    expect(ProteinTranslation.proteins strand).toEqual ["Phenylalanine", "Phenylalanine"]
