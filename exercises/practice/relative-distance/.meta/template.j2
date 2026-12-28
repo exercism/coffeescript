@@ -1,0 +1,16 @@
+{{ header }}
+
+{{ exercise_name | remove_spaces }} = require './{{ exercise_slug }}'
+
+describe {{ exercise_name | quote }}, ->
+{% for case in cases %}
+  {{ case["test_keyword"] }} {{ case["description"] | quote }}, ->
+    familyTree = {
+  {% for parent, children in case["input"]["familyTree"].items() %}
+      {{ parent | quote }}: {{ children | quote }}
+  {% endfor %}
+    }
+    result = RelativeDistance.degreesOfSeparation familyTree, {{ case["input"]["personA"] | quote }}, {{ case["input"]["personB"] | quote }}
+    expect(result).toEqual {{ -1 if case["expected"] is none else case["expected"] | quote }}
+
+{% endfor %}
