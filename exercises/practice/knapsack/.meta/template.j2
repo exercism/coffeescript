@@ -1,0 +1,13 @@
+{{ header }}
+
+{{ exercise_name | remove_spaces }} = require './{{ exercise_slug }}'
+
+describe {{ exercise_name | quote }}, ->
+{% for case in cases %}
+  {{ case["test_keyword"] }} {{ case["description"] | quote }}, ->
+    input =
+      maximumWeight: {{ case["input"]["maximumWeight"] }}
+      items: {{ case["input"]["items"] | format_multiline_list(indent=6) }}
+    expect(Knapsack.maximumValue input).toEqual {{ case["expected"] | quote }}
+
+{% endfor %}
