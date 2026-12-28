@@ -1,0 +1,16 @@
+{{ header }}
+
+{{ exercise_name | remove_spaces }} = require './{{ exercise_slug }}'
+
+describe {{ exercise_name | quote }}, ->
+{% for case in cases %}
+  {{ case["test_keyword"] }} {{ case["description"] | quote }}, ->
+    input = {{ case["input"] | quote }}
+  {% if case["expect_error"] %}
+    expect(-> new TwoBucket input).toThrow {{ case["expect_error_msg"] | quote }}
+  {% else %}
+    twoBucket = new TwoBucket input
+    expect(twoBucket.measure()).toEqual {{ case["expected"] | quote }}
+  {% endif %}
+
+{% endfor %}
