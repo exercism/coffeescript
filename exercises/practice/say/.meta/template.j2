@@ -1,0 +1,14 @@
+{{ header }}
+
+{{ exercise_name | remove_spaces }} = require './{{ exercise_slug }}'
+
+describe {{ exercise_name | quote }}, ->
+{% for case in cases %}
+  {{ case["test_keyword"] }} {{ case["description"] | quote }}, ->
+  {% if case["expect_error"] %}
+    expect(-> Say.say {{ case["input"]["number"] }}).toThrow {{ case["expect_error_msg"] | quote }}
+  {% else %}
+    expect(Say.say {{ case["input"]["number"] }}).toEqual {{ case["expected"] | quote }}
+  {% endif %}
+
+{% endfor %}
