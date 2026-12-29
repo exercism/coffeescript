@@ -1,0 +1,16 @@
+{{ header }}
+
+{{ exercise_name | remove_spaces }} = require './{{ exercise_slug }}'
+
+describe {{ exercise_name | quote }}, ->
+{% for case in cases %}
+  {{ case["test_keyword"] }} {{ case["description"] | quote }}, ->
+    values = {{ case["input"]["array"] | quote }}
+    expected = {{ case["expected"] | quote }}
+    expect(FlattenArray.flatten values).toEqual expected
+
+{% endfor %}
+  xit "undefined values are omitted from the final result", ->
+    values = [1, 2, undefined]
+    expected = [1, 2]
+    expect(FlattenArray.flatten values).toEqual expected
