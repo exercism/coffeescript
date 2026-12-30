@@ -1,0 +1,21 @@
+{{ header }}
+
+{{ exercise_identifier }} = require './{{ exercise_slug }}'
+
+describe {{ exercise_name | quote }}, ->
+{% for group in groups %}
+  describe {{ group["description"] | quote }}, ->
+  {% for case in group["cases"] %}
+    {{ case["test_keyword"] }} {{ case["description"] | quote }}, ->
+    {% set input = case["input"] %}
+    {% set expected = case["expected"] %}
+      results = new {{ exercise_identifier }} {{ input["position"]["x"] }}, {{ input["position"]["y"] }}, {{ input["direction"] | quote }}
+    {% if case["property"] == "move" %}
+      results.move {{ input["instructions"] | quote }}
+    {% endif %}
+      expect(results.x).toEqual {{ expected["position"]["x"] }}
+      expect(results.y).toEqual {{ expected["position"]["y"] }}
+      expect(results.direction).toEqual {{ expected["direction"] | quote }}
+
+  {% endfor %}
+{% endfor %}

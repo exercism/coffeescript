@@ -1,6 +1,10 @@
-RobotSimulator = require "./robot-simulator"
+# These tests are auto-generated with test data from:
+# https://github.com/exercism/problem-specifications/blob/main/exercises/robot-simulator/canonical-data.json
+# File last updated on 2026-12-30T02:22:49+00:00
 
-describe "RobotSimulator", ->
+RobotSimulator = require './robot-simulator'
+
+describe "Robot Simulator", ->
   describe "Create robot", ->
     it "at origin facing north", ->
       results = new RobotSimulator 0, 0, "north"
