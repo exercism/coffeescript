@@ -1,0 +1,19 @@
+{{ header }}
+
+Etl = require './{{ exercise_slug }}'
+
+describe {{ exercise_name | quote }}, ->
+{% for case in cases %}
+  {{ case["test_keyword"] }} {{ case["description"] | quote }}, ->
+    legacy =
+    {% for score, letters in case["input"]["legacy"].items() %}
+      {{ score }}: {{ letters | quote }}
+    {% endfor %}
+    expected =
+    {% for letter, score in case["expected"].items() %}
+      {{ letter }}: {{ score }}
+    {% endfor %}
+    result = Etl.transform legacy
+    expect(result).toEqual expected
+
+{% endfor %}
