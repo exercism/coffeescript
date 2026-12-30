@@ -1,0 +1,19 @@
+{{ header }}
+
+{{ exercise_identifier }} = require './{{ exercise_slug }}'
+
+describe {{ exercise_name | quote }}, ->
+{% for case in cases %}
+  {{ case["test_keyword"] }} {{ case["description"] | quote }}, ->
+    expected = [
+    {% for verse in case["expected"] %}
+      [
+      {% for line in (verse | wordwrap(96, break_on_hyphens=false)).splitlines() %}
+        {{ line | quote }}
+      {% endfor %}
+      ].join ' '
+    {% endfor %}
+    ].join '\n'
+    expect({{ exercise_identifier }}.recite {{ case["input"]["startVerse"] }}, {{ case["input"]["endVerse"] }}).toEqual expected
+
+{% endfor %}
