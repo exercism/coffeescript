@@ -1,0 +1,19 @@
+{{ header }}
+
+{{ exercise_identifier }} = require './{{ exercise_slug }}'
+
+describe {{ exercise_name | quote }}, ->
+{% for group in groups %}
+  describe {{ group["description"] | quote }}, ->
+  {% for case in group["cases"] %}
+    {{ case["test_keyword"] }} {{ case["description"] | quote }}, ->
+    {% if case["expect_error"] %}
+      expect ->
+        {{ exercise_identifier }}.classify {{ case["input"]["number"] }}
+      .toThrow {{ case["expect_error_msg"] | quote }}
+    {% else %}
+      expect({{ exercise_identifier }}.classify {{ case["input"]["number"] }}).toEqual {{ case["expected"] | quote }}
+    {% endif %}
+
+  {% endfor %}
+{% endfor %}
