@@ -1,0 +1,26 @@
+{{ header }}
+
+{{ exercise_identifier }} = require './{{ exercise_slug }}'
+
+describe {{ exercise_name | quote }}, ->
+  school = {}
+  beforeEach ->
+    school = new {{ exercise_identifier }}
+
+{% for case in cases %}
+  {{ case["test_keyword"] }} {{ case["description"] | quote }}, ->
+    {% set input = case["input"] %}
+    {% for student in input["students"] %}
+      {% if case["property"] == "add" %}
+    expect(school.add {{ student | format_arguments }}).toBe {{ case["expected"][loop.index0] | quote }}
+      {% else %}
+    school.add {{ student | format_arguments }}
+      {% endif %}
+    {% endfor %}
+    {% if case["property"] == "roster" %}
+    expect(school.roster()).toEqual {{ case["expected"] | quote }}
+    {% elif case["property"] == "grade" %}
+    expect(school.grade {{ input["desiredGrade"] }}).toEqual {{ case["expected"] | quote }}
+    {% endif %}
+
+{% endfor %}
