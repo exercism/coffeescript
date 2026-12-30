@@ -183,6 +183,7 @@ def generate(specs: pathlib.Path, exercise: pathlib.Path) -> None:
     """Generate and write test file for a given spec and exercise."""
     slug = exercise.name
     cases = get_cases(specs, exercise)
+    exercise_name = retrieve_displayed_name(slug)
 
     timestamp = datetime.datetime.now(tz=datetime.UTC).replace(microsecond=0).isoformat()
     header = f"""# These tests are auto-generated with test data from:
@@ -194,7 +195,8 @@ def generate(specs: pathlib.Path, exercise: pathlib.Path) -> None:
         "header": header,
         "solution": json.loads((exercise / ".meta/config.json").read_text())["files"]["solution"][0],
         "exercise_slug": slug,
-        "exercise_name": retrieve_displayed_name(slug),
+        "exercise_name": exercise_name,
+        "exercise_identifier": re.sub(r"[^A-Za-z0-9_$]", "", exercise_name),
     }
 
     # Render the template.
