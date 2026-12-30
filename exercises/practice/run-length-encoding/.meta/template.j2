@@ -1,0 +1,22 @@
+{{ header }}
+
+{{ exercise_identifier }} = require './{{ exercise_slug }}'
+
+describe {{ exercise_name | quote }}, ->
+{% for group in groups %}
+  describe {{ group["description"] | quote }}, ->
+  {% for case in group["cases"] %}
+    {{ case["test_keyword"] }} {{ case["description"] | quote }}, ->
+    {% if case["property"] != "consistency" %}
+      input = {{ case["input"]["string"] | quote }}
+      expected = {{ case["expected"] | quote }}
+      expect({{ exercise_identifier }}.{{ case["property"] }} input).toEqual expected
+    {% else %}
+      plainText = {{ case["input"]["string"] | quote }}
+      input = {{ exercise_identifier }}.encode plainText
+      expected = {{ case["expected"] | quote }}
+      expect({{ exercise_identifier }}.decode input).toEqual expected
+    {% endif %}
+
+  {% endfor %}
+{% endfor %}
