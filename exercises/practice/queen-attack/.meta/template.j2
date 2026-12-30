@@ -1,0 +1,21 @@
+{{ header }}
+
+{{ exercise_identifier }} = require './{{ exercise_slug }}'
+
+describe {{ exercise_name | quote }}, ->
+{% for case in cases %}
+  {{ case["test_keyword"] }} {{ case["description"] | quote }}, ->
+    {% set input = case["input"] %}
+    {% if case["property"] == "canAttack" %}
+    white_queen = new {{ exercise_identifier }} {{ input["white_queen"]["position"] | quote }}
+    black_queen = new {{ exercise_identifier }} {{ input["black_queen"]["position"] | quote }}
+    expect(white_queen.canAttack black_queen).toEqual {{ case["expected"] | quote }}
+    {% elif case["expect_error"] %}
+    expect ->
+      new {{ exercise_identifier }} {{ input["queen"]["position"] | quote }}
+    .toThrow {{ case["expect_error_msg"] | quote }}
+    {% else %}
+    new {{ exercise_identifier }} {{ input["queen"]["position"] | quote }}
+    {% endif %}
+
+{% endfor %}
