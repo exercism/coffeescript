@@ -1,0 +1,26 @@
+{{ header }}
+
+{meetup, Weeks, Weekdays} = require './{{ exercise_slug }}'
+
+###
+Note: the month value of a JavaScript Date object is a "month index".
+It is zero-based: 0 = January, 11 = December.
+Ref: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date/Date#monthindex
+
+In the input object sent to the meetup function, the month value is 1-based.
+###
+
+describe {{ exercise_name | quote }}, ->
+{% for case in cases %}
+  {{ case["test_keyword"] }} {{ case["description"] | quote }}, ->
+    {% set input = case["input"] %}
+    {% set year, month, day = case["expected"].split("-") %}
+    input =
+      year: {{ input["year"] }}
+      month: {{ input["month"] }}
+      week: Weeks.{{ input["week"] | capitalize }}
+      dayofweek: Weekdays.{{ input["dayofweek"] }}
+    expected = new Date {{ year | int }}, {{ month | int }} - 1, {{ day | int }}
+    expect(meetup input).toEqual expected
+
+{% endfor %}
