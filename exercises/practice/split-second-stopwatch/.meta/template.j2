@@ -1,0 +1,25 @@
+{{ header }}
+
+{{ exercise_identifier }} = require './{{ exercise_slug }}'
+
+describe {{ exercise_name | quote }}, ->
+{% for case in cases %}
+  {{ case["test_keyword"] }} {{ case["description"] | quote }}, ->
+  {% for command in case["input"]["commands"] %}
+    {% set name = command["command"] %}
+    {% if name == "new" %}
+    stopwatch = new {{ exercise_identifier }}
+    {% elif name == "advanceTime" %}
+    stopwatch.advanceTime {{ command["by"] | quote }}
+    {% elif command["expected"] is mapping %}
+    expect ->
+      stopwatch.{{ name }}()
+    .toThrow {{ command["expected"]["error"] | quote }}
+    {% elif "expected" in command %}
+    expect(stopwatch.{{ name }}()).toEqual {{ command["expected"] | quote }}
+    {% else %}
+    stopwatch.{{ name }}()
+    {% endif %}
+  {% endfor %}
+
+{% endfor %}
