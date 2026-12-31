@@ -1,0 +1,28 @@
+{% macro utc_date(iso_date) -%}
+{% set date, _, time = iso_date.partition("T") %}
+{% set year, month, day = date.split("-") | map("int") %}
+{% set parts = [year, month - 1, day] %}
+{% if time %}
+  {% set parts = parts + (time.split(":") | map("int") | list) %}
+{% endif %}
+new Date Date.UTC {{ parts | join(", ") }}
+{%- endmacro %}
+{{ header }}
+
+{{ exercise_identifier }} = require './{{ exercise_slug }}'
+
+describe {{ exercise_name | quote }}, ->
+{% for case in cases %}
+  {{ case["test_keyword"] }} {{ case["description"] | quote }}, ->
+    {% set moment = case["input"]["moment"] %}
+    moment = {{ utc_date(moment) }}
+    {% if case["property"] == "add" %}
+    results = {{ exercise_identifier }}.add moment
+    expected = {{ utc_date(case["expected"]) }}
+    expect(results).toEqual expected
+    {% else %}
+    {{ exercise_identifier }}.add moment
+    expect(moment).toEqual {{ utc_date(moment) }}
+    {% endif %}
+
+{% endfor %}
