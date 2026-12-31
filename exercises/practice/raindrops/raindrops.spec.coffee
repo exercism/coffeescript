@@ -1,7 +1,3 @@
-# These tests are auto-generated with test data from:
-# https://github.com/exercism/problem-specifications/blob/main/exercises/raindrops/canonical-data.json
-# File last updated on 2026-11-04T23:50:32+00:00
-
 Raindrops = require './raindrops'
 
 describe "Raindrops", ->

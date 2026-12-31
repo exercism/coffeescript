@@ -1,7 +1,3 @@
-# These tests are auto-generated with test data from:
-# https://github.com/exercism/problem-specifications/blob/main/exercises/triangle/canonical-data.json
-# File last updated on 2026-11-05T02:23:25+00:00
-
 Triangle = require './triangle'
 
 describe "Triangle", ->

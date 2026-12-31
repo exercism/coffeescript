@@ -1,7 +1,3 @@
-# These tests are auto-generated with test data from:
-# https://github.com/exercism/problem-specifications/blob/main/exercises/space-age/canonical-data.json
-# File last updated on 2026-11-05T00:03:00+00:00
-
 SpaceAge = require './space-age'
 
 describe "Space Age", ->

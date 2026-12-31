@@ -1,7 +1,3 @@
-# These tests are auto-generated with test data from:
-# https://github.com/exercism/problem-specifications/blob/main/exercises/game-of-life/canonical-data.json
-# File last updated on 2026-11-05T16:03:53+00:00
-
 GameOfLife = require './game-of-life'
 
 describe "Conway's Game of Life", ->

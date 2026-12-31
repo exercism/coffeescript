@@ -3,7 +3,6 @@
 """Test generator v1."""
 
 import argparse
-import datetime
 import json
 import os
 import pathlib
@@ -139,11 +138,6 @@ def filter_format_arguments(data) -> str:
     return ", ".join(filter_quote(value) for value in data)
 
 
-def filter_remove_spaces(data: str) -> str:
-    """Remove spaces for use as an identifier."""
-    return data.replace(" ", "")
-
-
 def filter_format_multiline_list(data: list, indent: int = 0, columns: int = 1) -> str:
     """Render a CoffeeScript list with a fixed number of values per line."""
     if len(data) <= columns:
@@ -170,7 +164,6 @@ def jinja_env(exercise: pathlib.Path) -> jinja2.Environment:
     # CoffeeScript literal formatting.
     env.filters["quote"] = filter_quote
     env.filters["format_arguments"] = filter_format_arguments
-    env.filters["remove_spaces"] = filter_remove_spaces
     env.filters["format_multiline_list"] = filter_format_multiline_list
     # String escaping, ANSI-C style.
     env.filters["repr"] = repr
@@ -185,14 +178,9 @@ def generate(specs: pathlib.Path, exercise: pathlib.Path) -> None:
     cases = get_cases(specs, exercise)
     exercise_name = retrieve_displayed_name(slug)
 
-    timestamp = datetime.datetime.now(tz=datetime.UTC).replace(microsecond=0).isoformat()
-    header = f"""# These tests are auto-generated with test data from:
-# https://github.com/exercism/problem-specifications/blob/main/exercises/{slug}/canonical-data.json
-# File last updated on {timestamp}"""
     data = {
         "cases": cases,
         "groups": group_cases(cases),
-        "header": header,
         "solution": json.loads((exercise / ".meta/config.json").read_text())["files"]["solution"][0],
         "exercise_slug": slug,
         "exercise_name": exercise_name,
@@ -202,21 +190,18 @@ def generate(specs: pathlib.Path, exercise: pathlib.Path) -> None:
     # Render the template.
     try:
         template = jinja_env(exercise).get_template("template.j2")
-        out = template.render(data).strip()
+        out = template.render(data).strip() + "\n"
     except jinja2.exceptions.TemplateAssertionError as e:
         e.add_note(f"Error rendering template for {exercise.name}")
         raise
 
     # Check for changes or the lack thereof.
     test_file = exercise / json.loads((exercise / ".meta/config.json").read_text())["files"]["test"][0]
-    if test_file.exists():
-        old_content = [i for i in test_file.read_text().strip().splitlines() if "generated on" not in i]
-        new_content = [i for i in out.splitlines() if "generated on" not in i]
-        if old_content == new_content:
-            return
+    if test_file.exists() and test_file.read_text() == out:
+        return
 
     # Write the test file.
-    test_file.write_text(out + "\n")
+    test_file.write_text(out)
 
 
 def argparser() -> argparse.ArgumentParser:

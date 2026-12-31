@@ -1,11 +1,9 @@
-{{ header }}
-
-{{ exercise_name | remove_spaces }} = require './{{ exercise_slug }}'
+{{ exercise_identifier }} = require './{{ exercise_slug }}'
 
 describe {{ exercise_name | quote }}, ->
 {% for case in cases %}
   {{ case["test_keyword"] }} {{ case["description"] | quote }}, ->
-    bob = new {{ exercise_name | remove_spaces }}
+    bob = new {{ exercise_identifier }}
     expect(bob.hey {{ case["input"]["heyBob"] | quote }}).toEqual {{ case["expected"] | quote }}
 
 {% endfor %}

@@ -7,15 +7,13 @@
 {{ case["input"]["predicate"] | replace("fn(x) -> ", "(x) -> ") }}
 {%- endif -%}
 {%- endmacro %}
-{{ header }}
-
-{{ exercise_name | remove_spaces }} = require './{{ exercise_slug }}'
+{{ exercise_identifier }} = require './{{ exercise_slug }}'
 
 describe {{ exercise_name | quote }}, ->
 {% for case in cases %}
   {{ case["test_keyword"] }} {{ case["description"] | quote }}, ->
     data = {{ case["input"]["list"] | quote }}
-    result = {{ exercise_name | remove_spaces }}.{{ case["property"] }} data, {{ predicate(case) }}
+    result = {{ exercise_identifier }}.{{ case["property"] }} data, {{ predicate(case) }}
     expected = {{ case["expected"] | quote }}
     expect(result).toEqual expected
 

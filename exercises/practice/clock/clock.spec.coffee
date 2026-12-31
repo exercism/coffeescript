@@ -1,7 +1,3 @@
-# These tests are auto-generated with test data from:
-# https://github.com/exercism/problem-specifications/blob/main/exercises/clock/canonical-data.json
-# File last updated on 2026-10-31T18:58:26+00:00
-
 Clock = require './clock'
 
 describe "Clock", ->

@@ -1,7 +1,3 @@
-# These tests are auto-generated with test data from:
-# https://github.com/exercism/problem-specifications/blob/main/exercises/rna-transcription/canonical-data.json
-# File last updated on 2026-11-23T01:25:07+00:00
-
 RNATranscription = require './rna-transcription'
 
 describe "RNA Transcription", ->

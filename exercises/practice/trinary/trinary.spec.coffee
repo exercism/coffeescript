@@ -1,7 +1,3 @@
-# These tests are auto-generated with test data from:
-# https://github.com/exercism/problem-specifications/blob/main/exercises/trinary/canonical-data.json
-# File last updated on 2026-11-04T23:50:35+00:00
-
 Trinary = require './trinary'
 
 describe "Trinary", ->

@@ -1,7 +1,3 @@
-# These tests are auto-generated with test data from:
-# https://github.com/exercism/problem-specifications/blob/main/exercises/food-chain/canonical-data.json
-# File last updated on 2026-11-08T05:16:18+00:00
-
 FoodChain = require './food-chain'
 
 describe "Food Chain", ->

@@ -1,7 +1,3 @@
-# These tests are auto-generated with test data from:
-# https://github.com/exercism/problem-specifications/blob/main/exercises/flatten-array/canonical-data.json
-# File last updated on 2026-12-29T05:35:54+00:00
-
 FlattenArray = require './flatten-array'
 
 describe "Flatten Array", ->

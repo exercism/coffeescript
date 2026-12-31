@@ -1,11 +1,9 @@
-{{ header }}
-
-{{ exercise_name | remove_spaces }} = require './{{ exercise_slug }}'
+{{ exercise_identifier }} = require './{{ exercise_slug }}'
 
 describe {{ exercise_name | quote }}, ->
 {% for case in cases %}
   {{ case["test_keyword"] }} {{ case["description"] | quote }}, ->
-    phone = new {{ exercise_name | remove_spaces }} {{ case["input"]["phrase"] | quote }}
+    phone = new {{ exercise_identifier }} {{ case["input"]["phrase"] | quote }}
 {% if case["expect_error"] %}
     expect(-> phone.clean()).toThrow {{ case["expect_error_msg"] | quote }}
 {% else %}

@@ -1,7 +1,3 @@
-# These tests are auto-generated with test data from:
-# https://github.com/exercism/problem-specifications/blob/main/exercises/resistor-color-duo/canonical-data.json
-# File last updated on 2026-11-04T23:53:52+00:00
-
 ResistorColorDuo = require './resistor-color-duo'
 
 describe "Resistor Color Duo", ->

@@ -1,6 +1,4 @@
-{{ header }}
-
-{{ exercise_name | remove_spaces }} = require './{{ exercise_slug }}'
+{{ exercise_identifier }} = require './{{ exercise_slug }}'
 TracedArray = require './traced-array'
 {% set access_counts = {
   "finds a value in an array with one element": 1,
@@ -15,7 +13,7 @@ describe {{ exercise_name | quote }}, ->
 {% for case in cases %}
   {{ case["test_keyword"] }} {{ case["description"] | quote }}, ->
     array = new TracedArray{% if case["input"]["array"] %} {{ case["input"]["array"] | map("quote") | join(", ") }}{% endif %}{{ "\n" }}
-    search = new {{ exercise_name | remove_spaces }} array
+    search = new {{ exercise_identifier }} array
 {% if case["expect_error"] %}
     expect(-> search.find {{ case["input"]["value"] | quote }}).toThrow new Error {{ case["expect_error_msg"] | quote }}
 {% else %}

@@ -7,8 +7,6 @@
 {% endif %}
 new Date Date.UTC {{ parts | join(", ") }}
 {%- endmacro %}
-{{ header }}
-
 {{ exercise_identifier }} = require './{{ exercise_slug }}'
 
 describe {{ exercise_name | quote }}, ->

@@ -1,6 +1,4 @@
-{{ header }}
-
-{{ exercise_name | remove_spaces }} = require './{{ exercise_slug }}'
+{{ exercise_identifier }} = require './{{ exercise_slug }}'
 
 describe {{ exercise_name | quote }}, ->
 {% for group in groups %}
@@ -9,7 +7,7 @@ describe {{ exercise_name | quote }}, ->
     describe {{ subgroup["description"] | quote }}, ->
     {% for case in subgroup["cases"] %}
       {{ case["test_keyword"] }} {{ case["description"] | quote }}, ->
-        bottleSong = new {{ exercise_name | remove_spaces }}
+        bottleSong = new {{ exercise_identifier }}
         expected = {{ case["expected"] | format_multiline_list(indent=8) }}
         expect(bottleSong.recite {{ case["input"]["startBottles"] | quote }}, {{ case["input"]["takeDown"] | quote }}).toEqual expected
 

@@ -1,7 +1,3 @@
-# These tests are auto-generated with test data from:
-# https://github.com/exercism/problem-specifications/blob/main/exercises/saddle-points/canonical-data.json
-# File last updated on 2026-11-23T01:55:11+00:00
-
 SaddlePoints = require './saddle-points'
 
 byPosition = (a, b) -> a.row - b.row or a.column - b.column

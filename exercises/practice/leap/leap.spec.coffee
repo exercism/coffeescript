@@ -1,7 +1,3 @@
-# These tests are auto-generated with test data from:
-# https://github.com/exercism/problem-specifications/blob/main/exercises/leap/canonical-data.json
-# File last updated on 2026-10-30T23:56:26+00:00
-
 Leap = require './leap'
 
 describe "Leap", ->

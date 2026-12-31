@@ -1,7 +1,3 @@
-# These tests are auto-generated with test data from:
-# https://github.com/exercism/problem-specifications/blob/main/exercises/binary-search/canonical-data.json
-# File last updated on 2026-10-31T19:04:11+00:00
-
 BinarySearch = require './binary-search'
 TracedArray = require './traced-array'
 

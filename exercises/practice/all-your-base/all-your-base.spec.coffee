@@ -1,7 +1,3 @@
-# These tests are auto-generated with test data from:
-# https://github.com/exercism/problem-specifications/blob/main/exercises/all-your-base/canonical-data.json
-# File last updated on 2026-10-29T04:39:31+00:00
-
 AllYourBase = require './all-your-base'
 
 describe "All Your Base", ->
