@@ -139,11 +139,6 @@ def filter_format_arguments(data) -> str:
     return ", ".join(filter_quote(value) for value in data)
 
 
-def filter_remove_spaces(data: str) -> str:
-    """Remove spaces for use as an identifier."""
-    return data.replace(" ", "")
-
-
 def filter_format_multiline_list(data: list, indent: int = 0, columns: int = 1) -> str:
     """Render a CoffeeScript list with a fixed number of values per line."""
     if len(data) <= columns:
@@ -170,7 +165,6 @@ def jinja_env(exercise: pathlib.Path) -> jinja2.Environment:
     # CoffeeScript literal formatting.
     env.filters["quote"] = filter_quote
     env.filters["format_arguments"] = filter_format_arguments
-    env.filters["remove_spaces"] = filter_remove_spaces
     env.filters["format_multiline_list"] = filter_format_multiline_list
     # String escaping, ANSI-C style.
     env.filters["repr"] = repr
