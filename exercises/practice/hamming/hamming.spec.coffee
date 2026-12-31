@@ -1,7 +1,3 @@
-# These tests are auto-generated with test data from:
-# https://github.com/exercism/problem-specifications/blob/main/exercises/hamming/canonical-data.json
-# File last updated on 2026-11-01T03:29:44+00:00
-
 Hamming = require './hamming'
 
 describe "Hamming", ->

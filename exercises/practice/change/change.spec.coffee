@@ -1,7 +1,3 @@
-# These tests are auto-generated with test data from:
-# https://github.com/exercism/problem-specifications/blob/main/exercises/change/canonical-data.json
-# File last updated on 2026-12-30T02:22:46+00:00
-
 Change = require './change'
 
 describe "Change", ->

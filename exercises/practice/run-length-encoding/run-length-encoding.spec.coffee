@@ -1,7 +1,3 @@
-# These tests are auto-generated with test data from:
-# https://github.com/exercism/problem-specifications/blob/main/exercises/run-length-encoding/canonical-data.json
-# File last updated on 2026-12-30T02:22:50+00:00
-
 RunLengthEncoding = require './run-length-encoding'
 
 describe "Run-Length Encoding", ->

@@ -1,7 +1,3 @@
-# These tests are auto-generated with test data from:
-# https://github.com/exercism/problem-specifications/blob/main/exercises/secret-handshake/canonical-data.json
-# File last updated on 2026-11-08T05:01:31+00:00
-
 SecretHandshake = require './secret-handshake'
 
 describe "Secret Handshake", ->

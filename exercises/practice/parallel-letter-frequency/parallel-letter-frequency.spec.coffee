@@ -1,7 +1,3 @@
-# These tests are auto-generated with test data from:
-# https://github.com/exercism/problem-specifications/blob/main/exercises/parallel-letter-frequency/canonical-data.json
-# File last updated on 2026-12-31T06:09:05+00:00
-
 # coffeelint: disable=max_line_length
 
 PLF = require './parallel-letter-frequency'

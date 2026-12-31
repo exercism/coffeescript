@@ -1,7 +1,3 @@
-# These tests are auto-generated with test data from:
-# https://github.com/exercism/problem-specifications/blob/main/exercises/strain/canonical-data.json
-# File last updated on 2026-11-09T05:53:43+00:00
-
 Strain = require './strain'
 
 describe "Strain", ->

@@ -1,7 +1,3 @@
-# These tests are auto-generated with test data from:
-# https://github.com/exercism/problem-specifications/blob/main/exercises/armstrong-numbers/canonical-data.json
-# File last updated on 2026-10-30T16:23:23+00:00
-
 ArmstrongNumbers = require './armstrong-numbers'
 
 describe "Armstrong Numbers", ->

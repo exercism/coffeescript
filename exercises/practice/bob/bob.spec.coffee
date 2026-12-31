@@ -1,7 +1,3 @@
-# These tests are auto-generated with test data from:
-# https://github.com/exercism/problem-specifications/blob/main/exercises/bob/canonical-data.json
-# File last updated on 2026-10-30T16:44:09+00:00
-
 Bob = require './bob'
 
 describe "Bob", ->

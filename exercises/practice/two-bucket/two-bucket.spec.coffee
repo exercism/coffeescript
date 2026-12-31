@@ -1,7 +1,3 @@
-# These tests are auto-generated with test data from:
-# https://github.com/exercism/problem-specifications/blob/main/exercises/two-bucket/canonical-data.json
-# File last updated on 2026-12-28T16:04:32+00:00
-
 TwoBucket = require './two-bucket'
 
 describe "Two Bucket", ->

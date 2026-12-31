@@ -1,7 +1,3 @@
-# These tests are auto-generated with test data from:
-# https://github.com/exercism/problem-specifications/blob/main/exercises/minesweeper/canonical-data.json
-# File last updated on 2026-11-06T03:02:12+00:00
-
 Minesweeper = require './minesweeper'
 
 describe "Minesweeper", ->

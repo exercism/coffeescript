@@ -1,7 +1,3 @@
-# These tests are auto-generated with test data from:
-# https://github.com/exercism/problem-specifications/blob/main/exercises/list-ops/canonical-data.json
-# File last updated on 2026-12-19T19:26:18+00:00
-
 ListOps = require './list-ops'
 
 describe "List Ops", ->

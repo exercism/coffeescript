@@ -1,7 +1,3 @@
-# These tests are auto-generated with test data from:
-# https://github.com/exercism/problem-specifications/blob/main/exercises/darts/canonical-data.json
-# File last updated on 2026-10-30T22:10:01+00:00
-
 Darts = require './darts'
 
 describe "Darts", ->

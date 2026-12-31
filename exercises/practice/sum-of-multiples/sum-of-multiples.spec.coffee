@@ -1,7 +1,3 @@
-# These tests are auto-generated with test data from:
-# https://github.com/exercism/problem-specifications/blob/main/exercises/sum-of-multiples/canonical-data.json
-# File last updated on 2026-11-04T23:50:34+00:00
-
 SumofMultiples = require './sum-of-multiples'
 
 describe "Sum of Multiples", ->

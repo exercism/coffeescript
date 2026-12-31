@@ -1,7 +1,3 @@
-# These tests are auto-generated with test data from:
-# https://github.com/exercism/problem-specifications/blob/main/exercises/micro-blog/canonical-data.json
-# File last updated on 2026-11-09T05:38:03+00:00
-
 MicroBlog = require './micro-blog'
 
 describe "Micro Blog", ->

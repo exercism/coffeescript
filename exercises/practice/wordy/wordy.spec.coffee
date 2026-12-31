@@ -1,7 +1,3 @@
-# These tests are auto-generated with test data from:
-# https://github.com/exercism/problem-specifications/blob/main/exercises/wordy/canonical-data.json
-# File last updated on 2026-11-05T15:43:23+00:00
-
 Wordy = require './wordy'
 
 describe "Wordy", ->

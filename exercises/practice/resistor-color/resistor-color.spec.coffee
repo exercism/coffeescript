@@ -1,7 +1,3 @@
-# These tests are auto-generated with test data from:
-# https://github.com/exercism/problem-specifications/blob/main/exercises/resistor-color/canonical-data.json
-# File last updated on 2026-11-05T15:54:19+00:00
-
 ResistorColor = require './resistor-color'
 
 describe "Resistor Color", ->

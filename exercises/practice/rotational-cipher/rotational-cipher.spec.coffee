@@ -1,7 +1,3 @@
-# These tests are auto-generated with test data from:
-# https://github.com/exercism/problem-specifications/blob/main/exercises/rotational-cipher/canonical-data.json
-# File last updated on 2026-11-05T16:11:12+00:00
-
 RotationalCipher = require './rotational-cipher'
 
 describe "Rotational Cipher", ->
