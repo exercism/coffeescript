@@ -1,0 +1,30 @@
+{{ header }}
+
+{{ exercise_identifier }} = require './{{ exercise_slug }}'
+
+describe {{ exercise_name | quote }}, ->
+{% for case in cases %}
+  {{ case["test_keyword"] }} {{ case["description"] | quote }}, ->
+    {% set input = case["input"] %}
+    {% if input["min"] == 1 %}
+    palindromes = new {{ exercise_identifier }} maxFactor: {{ input["max"] }}
+    {% else %}
+    palindromes = new {{ exercise_identifier }} maxFactor: {{ input["max"] }}, minFactor: {{ input["min"] }}
+    {% endif %}
+    {% if case["expect_error"] %}
+    expect ->
+      palindromes.{{ case["property"] }}()
+    .toThrow {{ case["expect_error_msg"] | quote }}
+    {% else %}
+    result = palindromes.{{ case["property"] }}()
+    expect(result.value).toEqual {{ case["expected"]["value"] | quote }}
+    {% set factors = case["expected"]["factors"] %}
+    {% if factors | length > 1 %}
+    sorted = result.factors.slice().sort()
+    expect(sorted).toEqual {{ factors | quote }}
+    {% else %}
+    expect(result.factors).toEqual {{ factors | quote }}
+    {% endif %}
+    {% endif %}
+
+{% endfor %}
