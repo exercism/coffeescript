@@ -7,8 +7,6 @@
 {{ case["input"]["predicate"] | replace("fn(x) -> ", "(x) -> ") }}
 {%- endif -%}
 {%- endmacro %}
-{{ header }}
-
 {{ exercise_identifier }} = require './{{ exercise_slug }}'
 
 describe {{ exercise_name | quote }}, ->

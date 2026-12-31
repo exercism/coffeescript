@@ -13,8 +13,6 @@ expect({{ clock(input) }}.minus({{ input["value"] | quote }}).toString()).toEqua
 expect({{ clock(input["clock1"]) }}.equals({{ clock(input["clock2"]) }})).toEqual {{ case["expected"] | quote }}
 {% endif -%}
 {%- endmacro %}
-{{ header }}
-
 {{ exercise_identifier }} = require './{{ exercise_slug }}'
 
 describe {{ exercise_name | quote }}, ->

@@ -19,8 +19,6 @@ set2 = new {{ exercise_identifier }} {{ case["input"]["set2"] | quote }}
 expect(set1.{{ case["property"] }} set2).toEqual {{ case["expected"] | quote }}
 {%- endif -%}
 {%- endmacro %}
-{{ header }}
-
 {{ exercise_identifier }} = require './{{ exercise_slug }}'
 
 describe {{ exercise_name | quote }}, ->

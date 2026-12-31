@@ -10,8 +10,6 @@ expect(-> problem.answer()).toThrow problem.ERROR.syntaxError
 expect(problem.answer()).toEqual {{ case["expected"] | quote }}
 {%- endif -%}
 {%- endmacro %}
-{{ header }}
-
 {{ exercise_identifier }} = require './{{ exercise_slug }}'
 
 describe {{ exercise_name | quote }}, ->

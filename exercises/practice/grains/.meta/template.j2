@@ -7,8 +7,6 @@ expect({{ exercise_identifier }}.total()).toEqual {{ case["expected"] | quote }}
 expect({{ exercise_identifier }}.square {{ case["input"]["square"] | quote }}).toEqual {{ case["expected"] | quote }}
 {%- endif -%}
 {%- endmacro %}
-{{ header }}
-
 {{ exercise_identifier }} = require './{{ exercise_slug }}'
 
 describe {{ exercise_name | quote }}, ->

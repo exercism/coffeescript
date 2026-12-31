@@ -5,8 +5,6 @@ expect(-> {{ exercise_identifier }}.steps {{ case["input"]["number"] | quote }})
 expect({{ exercise_identifier }}.steps {{ case["input"]["number"] | quote }}).toEqual {{ case["expected"] | quote }}
 {%- endif -%}
 {%- endmacro %}
-{{ header }}
-
 {{ exercise_identifier }} = require './{{ exercise_slug }}'
 
 describe {{ exercise_name | quote }}, ->

@@ -5,8 +5,6 @@ expect(-> {{ exercise_identifier }} input).toThrow new Error {{ case["expect_err
 expect({{ exercise_identifier }} input).toEqual {{ case["expected"] | quote }}
 {%- endif -%}
 {%- endmacro -%}
-{{ header }}
-
 {{ exercise_identifier }} = require './{{ exercise_slug }}'
 
 describe {{ exercise_name | quote }}, ->

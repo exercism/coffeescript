@@ -5,8 +5,6 @@ expect(-> {{ exercise_identifier }}.distance {{ case["input"]["strand1"] | quote
 expect({{ exercise_identifier }}.distance {{ case["input"]["strand1"] | quote }}, {{ case["input"]["strand2"] | quote }}).toEqual {{ case["expected"] | quote }}
 {%- endif -%}
 {%- endmacro %}
-{{ header }}
-
 {{ exercise_identifier }} = require './{{ exercise_slug }}'
 
 describe {{ exercise_name | quote }}, ->

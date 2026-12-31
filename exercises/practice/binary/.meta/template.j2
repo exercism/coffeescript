@@ -1,8 +1,6 @@
 {% macro assertion(case) -%}
 expect(new {{ exercise_identifier }}({{ case["input"]["binary"] | quote }}).toDecimal()).toEqual {{ 0 if case["expected"] is none else case["expected"] | quote }}
 {%- endmacro %}
-{{ header }}
-
 {{ exercise_identifier }} = require './{{ exercise_slug }}'
 
 describe {{ exercise_name | quote }}, ->

@@ -5,8 +5,6 @@ expect({{ exercise_identifier }}.colors()).toEqual {{ case["expected"] | format_
 expect({{ exercise_identifier }}.colorCode {{ case["input"]["color"] | quote }}).toEqual {{ case["expected"] | quote }}
 {%- endif -%}
 {%- endmacro %}
-{{ header }}
-
 {{ exercise_identifier }} = require './{{ exercise_slug }}'
 
 describe {{ exercise_name | quote }}, ->
