@@ -1,0 +1,30 @@
+{% macro tree(node) -%}
+{% if node %}
+{
+  value: {{ node["v"] | quote }}
+  left: {{ tree(node["l"]) | trim | indent(2) }}
+  right: {{ tree(node["r"]) | trim | indent(2) }}
+}
+{% else %}
+{}
+{% endif %}
+{%- endmacro %}
+{{ header }}
+
+{{ exercise_identifier }} = require './{{ exercise_slug }}'
+
+describe {{ exercise_name | quote }}, ->
+{% for case in cases %}
+  {{ case["test_keyword"] }} {{ case["description"] | quote }}, ->
+    preorder = {{ case["input"]["preorder"] | quote }}
+    inorder = {{ case["input"]["inorder"] | quote }}
+    {% if case["expect_error"] %}
+    expect ->
+      {{ exercise_identifier }}.treeFromTraversals preorder, inorder
+    .toThrow {{ case["expect_error_msg"] | quote }}
+    {% else %}
+    expected = {{ tree(case["expected"]) | trim | indent(4) }}
+    expect({{ exercise_identifier }}.treeFromTraversals preorder, inorder).toEqual expected
+    {% endif %}
+
+{% endfor %}
