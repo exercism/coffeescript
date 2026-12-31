@@ -1,0 +1,27 @@
+{{ header }}
+
+# coffeelint: disable=max_line_length
+
+PLF = require './{{ exercise_slug }}'
+
+describe {{ exercise_name | quote }}, ->
+  testAsync = (testFn) ->
+    (done) ->
+      testFn()
+        .then -> done()
+        .catch (err) -> done.fail?(err) or done(err)
+
+{% for case in cases %}
+  {{ case["test_keyword"] }} {{ case["description"] | quote }}, testAsync ->
+    texts = {{ case["input"]["texts"] | format_multiline_list(indent=4) }}
+    PLF.parallelLetterFrequency(texts).then (result) ->
+    {% if case["expected"] %}
+      expect(result).toEqual
+      {% for letter, count in case["expected"].items() %}
+        {{ letter | quote }}: {{ count }}
+      {% endfor %}
+    {% else %}
+      expect(result).toEqual {}
+    {% endif %}
+
+{% endfor %}
