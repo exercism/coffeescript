@@ -1,0 +1,33 @@
+{{ header }}
+
+DndCharacter = require './{{ exercise_slug }}'
+
+describe {{ exercise_name | quote }}, ->
+  character = new DndCharacter
+
+  describe 'ability modifier', ->
+  {% for case in groups[0]["cases"] %}
+    {{ case["test_keyword"] }} {{ case["description"] | quote }}, ->
+      expect(character.modifier {{ case["input"]["score"] }}).toEqual {{ case["expected"] }}
+
+  {% endfor %}
+  describe 'ability', ->
+  {% for case in cases if case["property"] != "modifier" %}
+    {{ case["test_keyword"] }} {{ case["description"] | quote }}, ->
+    {% if case["property"] == "ability" %}
+      expect(character.ability() in [3..18]).toBe true
+    {% else %}
+      for ability in [
+      {% for ability in case["expected"] if ability != "hitpoints" %}
+        character.{{ ability }}
+      {% endfor %}
+      ]
+      {% if "hitpoints" in case["expected"] %}
+        expect(ability in [3..18]).toBe true
+      expect(character.hitpoints).toEqual 10 + character.modifier character.constitution
+      {% else %}
+        expect(ability).toEqual ability
+      {% endif %}
+    {% endif %}
+
+  {% endfor %}
