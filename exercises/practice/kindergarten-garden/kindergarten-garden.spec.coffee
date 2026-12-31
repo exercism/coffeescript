@@ -1,4 +1,8 @@
-KindergartenGarden = require "./kindergarten-garden"
+# These tests are auto-generated with test data from:
+# https://github.com/exercism/problem-specifications/blob/main/exercises/kindergarten-garden/canonical-data.json
+# File last updated on 2026-12-30T02:22:48+00:00
+
+KindergartenGarden = require './kindergarten-garden'
 
 describe "Kindergarten Garden", ->
   describe "partial garden", ->
@@ -14,14 +18,14 @@ describe "Kindergarten Garden", ->
       diagram = new KindergartenGarden "VVCG\nVVRC"
       expect(diagram.plants "Bob").toEqual ["clover", "grass", "radishes", "clover"]
 
-  describe "multiple students for the same garden with three students", ->
-    xit "second student's garden", ->
-      diagram = new KindergartenGarden "VVCCGG\nVVCCGG"
-      expect(diagram.plants "Bob").toEqual ["clover", "clover", "clover", "clover"]
+    describe "multiple students for the same garden with three students", ->
+      xit "second student's garden", ->
+        diagram = new KindergartenGarden "VVCCGG\nVVCCGG"
+        expect(diagram.plants "Bob").toEqual ["clover", "clover", "clover", "clover"]
 
-    xit "third student's garden", ->
-      diagram = new KindergartenGarden "VVCCGG\nVVCCGG"
-      expect(diagram.plants "Charlie").toEqual ["grass", "grass", "grass", "grass"]
+      xit "third student's garden", ->
+        diagram = new KindergartenGarden "VVCCGG\nVVCCGG"
+        expect(diagram.plants "Charlie").toEqual ["grass", "grass", "grass", "grass"]
 
   describe "full garden", ->
     xit "for Alice, first student's garden", ->
