@@ -1,0 +1,18 @@
+{{ header }}
+
+{{ exercise_identifier }} = require './{{ exercise_slug }}'
+
+describe {{ exercise_name | quote }}, ->
+{% for case in cases %}
+  {% set accessor, _, prior = case["property"].partition("After") %}
+  {% if accessor != "scores" %}
+    {% set accessor = accessor ~ "()" %}
+  {% endif %}
+  {{ case["test_keyword"] }} {{ case["description"] | quote }}, ->
+    hs = new {{ exercise_identifier }} {{ case["input"]["scores"] | quote }}
+    {% if prior %}
+    hs.personal{{ prior }}()
+    {% endif %}
+    expect(hs.{{ accessor }}).toEqual {{ case["expected"] | quote }}
+
+{% endfor %}
