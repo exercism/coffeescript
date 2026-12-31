@@ -1,0 +1,21 @@
+{{ header }}
+
+# coffeelint: disable=max_line_length
+
+{{ exercise_identifier }} = require './{{ exercise_slug }}'
+
+describe {{ exercise_name | quote }}, ->
+{% for case in cases %}
+  {{ case["test_keyword"] }} {{ case["description"] | quote }}, ->
+    {% set first = case["input"]["startVerse"] %}
+    {% set last = case["input"]["endVerse"] %}
+    {% if first == last %}
+    results = {{ exercise_identifier }}.verse {{ first }}
+    expected = {{ case["expected"][0] | quote }}
+    {% else %}
+    results = {{ exercise_identifier }}.verses {{ first }}, {{ last }}
+    expected = {{ case["expected"] | format_multiline_list(indent=4) }}.join '\n'
+    {% endif %}
+    expect(results).toEqual expected
+
+{% endfor %}
