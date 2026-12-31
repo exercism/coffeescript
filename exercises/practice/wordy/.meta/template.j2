@@ -1,5 +1,5 @@
 {% macro assertion(case) -%}
-problem = new {{ exercise_name | remove_spaces }} {{ case["input"]["question"] | quote }}{{ "\n" -}}
+problem = new {{ exercise_identifier }} {{ case["input"]["question"] | quote }}{{ "\n" -}}
 {%- if case["expect_error"] -%}
 {%- if case["expected"]["error"] == "unknown operation" -%}
 expect(-> problem.answer()).toThrow problem.ERROR.unknownOperation
@@ -12,7 +12,7 @@ expect(problem.answer()).toEqual {{ case["expected"] | quote }}
 {%- endmacro %}
 {{ header }}
 
-{{ exercise_name | remove_spaces }} = require './{{ exercise_slug }}'
+{{ exercise_identifier }} = require './{{ exercise_slug }}'
 
 describe {{ exercise_name | quote }}, ->
 {% for case in cases %}

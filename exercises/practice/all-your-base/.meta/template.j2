@@ -1,13 +1,13 @@
 {% macro assertion(case) -%}
 {%- if case["expect_error"] -%}
-expect(-> {{ exercise_name | remove_spaces }} input).toThrow new Error {{ case["expect_error_msg"] | quote }}
+expect(-> {{ exercise_identifier }} input).toThrow new Error {{ case["expect_error_msg"] | quote }}
 {%- else -%}
-expect({{ exercise_name | remove_spaces }} input).toEqual {{ case["expected"] | quote }}
+expect({{ exercise_identifier }} input).toEqual {{ case["expected"] | quote }}
 {%- endif -%}
 {%- endmacro -%}
 {{ header }}
 
-{{ exercise_name | remove_spaces }} = require './{{ exercise_slug }}'
+{{ exercise_identifier }} = require './{{ exercise_slug }}'
 
 describe {{ exercise_name | quote }}, ->
 {% for case in cases %}

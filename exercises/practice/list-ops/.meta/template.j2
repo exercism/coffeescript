@@ -1,6 +1,6 @@
 {{ header }}
 
-{{ exercise_name | remove_spaces }} = require './{{ exercise_slug }}'
+{{ exercise_identifier }} = require './{{ exercise_slug }}'
 
 describe {{ exercise_name | quote }}, ->
 {% for case in cases %}
@@ -22,7 +22,7 @@ describe {{ exercise_name | quote }}, ->
       {% set arguments = arguments + [input["initial"] | quote] %}
     {% endif %}
   {% endif %}
-    result = {{ exercise_name | remove_spaces }}.{{ method }} {{ arguments | join(", ") }}
+    result = {{ exercise_identifier }}.{{ method }} {{ arguments | join(", ") }}
     expect(result).toEqual {{ case["expected"] | quote }}
 
 {% endfor %}

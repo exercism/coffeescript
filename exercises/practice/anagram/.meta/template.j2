@@ -1,11 +1,11 @@
 {{ header }}
 
-{{ exercise_name | remove_spaces }} = require './{{ exercise_slug }}'
+{{ exercise_identifier }} = require './{{ exercise_slug }}'
 
 describe {{ exercise_name | quote }}, ->
 {% for case in cases %}
   {{ case["test_keyword"] }} {{ case["description"] | quote }}, ->
-    detector = new {{ exercise_name | remove_spaces }} {{ case["input"]["subject"] | quote }}
+    detector = new {{ exercise_identifier }} {{ case["input"]["subject"] | quote }}
     matches = detector.match {{ case["input"]["candidates"] | quote }}
     expect(matches).toContainSameValues {{ case["expected"] | quote }}
 

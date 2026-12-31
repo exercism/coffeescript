@@ -1,5 +1,5 @@
 {% macro clock(input) -%}
-new {{ exercise_name | remove_spaces }}({{ input["hour"] | quote }}, {{ input["minute"] | quote }})
+new {{ exercise_identifier }}({{ input["hour"] | quote }}, {{ input["minute"] | quote }})
 {%- endmacro %}
 {% macro assertion(case) -%}
 {% set input = case["input"] %}
@@ -15,7 +15,7 @@ expect({{ clock(input["clock1"]) }}.equals({{ clock(input["clock2"]) }})).toEqua
 {%- endmacro %}
 {{ header }}
 
-{{ exercise_name | remove_spaces }} = require './{{ exercise_slug }}'
+{{ exercise_identifier }} = require './{{ exercise_slug }}'
 
 describe {{ exercise_name | quote }}, ->
 {% for group in groups %}
