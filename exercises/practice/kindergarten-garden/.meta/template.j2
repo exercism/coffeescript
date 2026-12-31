@@ -1,0 +1,23 @@
+{% macro tests(cases) -%}
+{% for case in cases %}
+{{ case["test_keyword"] }} {{ case["description"] | quote }}, ->
+  diagram = new {{ exercise_identifier }} {{ case["input"]["diagram"] | quote }}
+  expect(diagram.plants {{ case["input"]["student"] | quote }}).toEqual {{ case["expected"] | quote }}
+
+{% endfor %}
+{%- endmacro %}
+{{ header }}
+
+{{ exercise_identifier }} = require './{{ exercise_slug }}'
+
+describe {{ exercise_name | quote }}, ->
+{% for group in groups %}
+  describe {{ group["description"] | quote }}, ->
+{{ tests(group["cases"]) | trim | indent(4, true) }}
+
+  {% for subgroup in group["groups"] %}
+    describe {{ subgroup["description"] | quote }}, ->
+{{ tests(subgroup["cases"]) | trim | indent(6, true) }}
+
+  {% endfor %}
+{% endfor %}
