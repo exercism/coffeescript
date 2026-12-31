@@ -1,0 +1,27 @@
+{{ header }}
+
+{{ exercise_identifier }} = require './{{ exercise_slug }}'
+
+describe {{ exercise_name | quote }}, ->
+{% for case in cases %}
+  {{ case["test_keyword"] }} {{ case["description"] | quote }}, ->
+    buff = new {{ exercise_identifier }} {{ case["input"]["capacity"] }}
+    {% for operation in case["input"]["operations"] %}
+      {% set name = operation["operation"] %}
+      {% if "item" in operation %}
+        {% set call = "buff." ~ name ~ " " ~ (operation["item"] | quote) %}
+      {% else %}
+        {% set call = "buff." ~ name ~ "()" %}
+      {% endif %}
+      {% if not operation.get("should_succeed", true) %}
+    expect ->
+      {{ call }}
+    .toThrow new Error {{ ("empty buffer" if name == "read" else "full buffer") | quote }}
+      {% elif "expected" in operation %}
+    expect({{ call }}).toEqual {{ operation["expected"] | quote }}
+      {% else %}
+    {{ call }}
+      {% endif %}
+    {% endfor %}
+
+{% endfor %}
